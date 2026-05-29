@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bear Creek Riparian Habitat Plan — Nesting & Roosting Boxes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe3;
+    --paper-2:#ece3d1;
+    --ink:#23201a;
+    --ink-soft:#4a4439;
+    --forest:#2f4536;
+    --forest-2:#3f5a47;
+    --clay:#a8552f;
+    --clay-soft:#c2703f;
+    --sage:#7d8a6a;
+    --line:#cdbfa3;
+    --gold:#b98a2e;
+    --stream:#4d6b78;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(125,138,106,.12), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(168,85,47,.10), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader", Georgia, serif;
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 26px 90px;}
+
+  /* ---------- Header ---------- */
+  header.masthead{
+    margin:0 -26px 0;
+    padding:64px 26px 40px;
+    background:
+      linear-gradient(180deg, rgba(47,69,54,.04), transparent),
+      var(--paper);
+    border-bottom:2px solid var(--ink);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:"Fraunces", serif;
+    font-weight:500;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--clay);
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    font-size:clamp(34px,6vw,58px);
+    line-height:1.02;
+    margin:0 0 14px;
+    letter-spacing:-.01em;
+    color:var(--forest);
+  }
+  h1 em{font-style:italic;color:var(--clay);}
+  .sub{
+    font-size:19px;color:var(--ink-soft);max-width:60ch;font-style:italic;
+  }
+  .meta{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    font-family:"Fraunces",serif;color:var(--ink-soft);
+  }
+  .meta span{display:inline-flex;align-items:center;gap:8px;}
+  .meta span::before{content:"";width:7px;height:7px;background:var(--clay);border-radius:50%;}
+
+  /* ---------- Intro / strategy ---------- */
+  .lede{
+    margin:38px 0 10px;font-size:20px;line-height:1.7;color:var(--ink);
+  }
+  .lede .drop{
+    font-family:"Fraunces",serif;float:left;font-size:74px;line-height:.74;
+    padding:8px 12px 0 0;color:var(--clay);font-weight:600;
+  }
+  .zones{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 8px;
+  }
+  .zone{
+    border:1px solid var(--line);background:rgba(255,255,255,.35);
+    padding:16px 16px 18px;border-radius:3px;position:relative;
+  }
+  .zone h4{
+    font-family:"Fraunces",serif;margin:0 0 6px;font-size:15px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--forest);
+  }
+  .zone p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
+  .zone.sun{border-top:3px solid var(--gold);}
+  .zone.shade{border-top:3px solid var(--forest-2);}
+  .zone.water{border-top:3px solid var(--stream);}
+
+  /* ---------- Section heads ---------- */
+  .sectionhead{
+    display:flex;align-items:baseline;gap:16px;margin:58px 0 24px;
+    border-bottom:1px solid var(--ink);padding-bottom:10px;
+  }
+  .sectionhead .num{
+    font-family:"Fraunces",serif;font-size:14px;color:var(--clay);
+    letter-spacing:.1em;
+  }
+  .sectionhead h2{
+    font-family:"Fraunces",serif;font-weight:600;font-size:30px;margin:0;
+    color:var(--forest);letter-spacing:-.01em;
+  }
+
+  /* ---------- Species card ---------- */
+  .card{
+    display:grid;grid-template-columns:218px 1fr;gap:0;
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    background:rgba(255,255,255,.42);margin-bottom:26px;
+    box-shadow:0 1px 0 rgba(35,32,26,.04), 0 18px 36px -28px rgba(35,32,26,.5);
+  }
+  .plate{
+    background:var(--paper-2);
+    border-right:1px solid var(--line);
+    display:flex;flex-direction:column;
+    position:relative;
+  }
+  .plate img.photo{
+    width:100%;
+    height:182px;
+    object-fit:cover;
+    display:block;
+    cursor:pointer;
+    transition:filter .2s ease, transform .2s ease;
+    background:
+      repeating-linear-gradient(45deg, rgba(125,138,106,.08) 0 8px, transparent 8px 16px),
+      var(--paper-2);
+  }
+  .plate img.photo:hover{filter:brightness(1.04) saturate(1.05);}
+  .plate.has-audio img.photo::after{content:"";}
+  .plate.playing img.photo{
+    box-shadow:inset 0 0 0 3px var(--clay);
+    filter:brightness(1.08) saturate(1.1);
+  }
+  .plate .plate-caption{
+    padding:10px 12px 14px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .plate .label{
+    font-family:"Fraunces",serif;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  .plate .audio-hint{
+    font-family:"Fraunces",serif;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--clay);
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .plate.playing .audio-hint{color:var(--forest);}
+  .plate.playing .audio-hint::before{
+    content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--forest);animation:pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:.4;transform:scale(.85);}
+    50%{opacity:1;transform:scale(1.15);}
+  }
+  .plate a.viewphoto{
+    font-size:12px;font-family:"Fraunces",serif;
+    letter-spacing:.04em;color:var(--clay);text-decoration:none;
+    border-bottom:1px dotted var(--clay-soft);padding-bottom:1px;
+  }
+  .plate a.viewphoto:hover{color:var(--ink);border-color:var(--ink);}
+  .plate .tag{
+    position:absolute;top:0;left:0;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;font-family:"Fraunces",serif;color:#fff;
+    padding:5px 10px;border-bottom-right-radius:4px;z-index:2;
+  }
+  .tag.sun{background:var(--gold);}
+  .tag.shade{background:var(--forest-2);}
+  .tag.edge{background:var(--clay);}
+  .tag.water{background:var(--stream);}
+
+  .body{padding:20px 24px 22px;}
+  .body .name{
+    font-family:"Fraunces",serif;font-size:23px;font-weight:600;color:var(--ink);
+    line-height:1.1;margin:0;
+  }
+  .body .sci{font-style:italic;color:var(--sage);font-size:15px;margin:2px 0 14px;}
+  .specs{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:7px 22px;margin:0 0 14px;
+    font-size:14.5px;
+  }
+  .specs div{display:flex;justify-content:space-between;gap:10px;
+    border-bottom:1px dotted var(--line);padding-bottom:4px;}
+  .specs dt{color:var(--ink-soft);}
+  .specs dd{margin:0;font-weight:500;text-align:right;color:var(--ink);}
+  .micro{
+    font-size:14.5px;color:var(--ink-soft);font-style:italic;
+    border-left:3px solid var(--line);padding-left:12px;margin:0 0 14px;
+  }
+  .buy{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:14.5px;
+    background:rgba(168,85,47,.07);border:1px solid rgba(168,85,47,.25);
+    padding:10px 13px;border-radius:3px;
+  }
+  .buy b{font-family:"Fraunces",serif;color:var(--clay);font-weight:600;}
+  .buy a{color:var(--forest);font-weight:500;}
+  .buy a:hover{color:var(--clay);}
+
+  /* dipper special */
+  .card.nobox .body .name{color:var(--stream);}
+  .note-special{
+    font-size:14.5px;color:var(--ink-soft);margin:0 0 6px;line-height:1.55;
+  }
+
+  /* ---------- bat block ---------- */
+  .batwrap{
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    background:rgba(255,255,255,.42);
+    box-shadow:0 18px 36px -28px rgba(35,32,26,.5);
+  }
+  .batwrap .top{display:grid;grid-template-columns:218px 1fr;}
+  .batgrid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:7px 22px;
+    padding:0 24px 4px;font-size:14.5px;
+  }
+  .batgrid div{display:flex;justify-content:space-between;gap:10px;
+    border-bottom:1px dotted var(--line);padding-bottom:4px;}
+  .batgrid dt{color:var(--ink-soft);}
+  .batgrid dd{margin:0;font-weight:500;text-align:right;}
+  .quad{
+    margin:18px 24px 22px;border:1px dashed var(--clay-soft);border-radius:4px;
+    padding:14px 16px;background:rgba(168,85,47,.05);
+  }
+  .quad h4{font-family:"Fraunces",serif;margin:0 0 6px;color:var(--clay);font-size:15px;
+    letter-spacing:.03em;text-transform:uppercase;}
+  .quad p{margin:0 0 8px;font-size:14.5px;color:var(--ink-soft);}
+  .products{padding:0 24px 22px;}
+  .products h4{font-family:"Fraunces",serif;font-size:13px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--forest);margin:18px 0 10px;}
+  .prod{
+    display:flex;gap:12px;align-items:baseline;font-size:14.5px;
+    padding:9px 0;border-bottom:1px dotted var(--line);
+  }
+  .prod .star{color:var(--gold);font-size:13px;flex:0 0 auto;width:54px;
+    font-family:"Fraunces",serif;letter-spacing:.05em;}
+  .prod .pname{font-weight:500;}
+  .prod a{color:var(--clay);}
+
+  /* ---------- spacing table ---------- */
+  table.spacing{
+    width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;
+    background:rgba(255,255,255,.4);
+  }
+  table.spacing th, table.spacing td{
+    text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+  }
+  table.spacing th{
+    font-family:"Fraunces",serif;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--forest);background:rgba(47,69,54,.06);
+  }
+  table.spacing td:last-child{font-weight:500;color:var(--clay);}
+  table.spacing tr:last-child td{border-bottom:none;}
+
+  /* ---------- callouts ---------- */
+  .callout{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px;
+  }
+  .callout .box{
+    border:1px solid var(--line);border-radius:4px;padding:18px 20px;
+    background:rgba(255,255,255,.4);
+  }
+  .callout h4{font-family:"Fraunces",serif;margin:0 0 8px;color:var(--forest);
+    font-size:16px;}
+  .callout p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.55;}
+  .callout .box.warm{border-top:3px solid var(--clay);}
+  .callout .box.cool{border-top:3px solid var(--stream);}
+
+  footer{
+    margin-top:60px;padding-top:22px;border-top:2px solid var(--ink);
+    font-size:13px;color:var(--ink-soft);line-height:1.6;
+  }
+  footer b{font-family:"Fraunces",serif;color:var(--forest);}
+  footer a{color:var(--clay);}
+
+  .photonote{
+    margin:30px 0 0;padding:16px 18px;border-radius:4px;
+    background:rgba(47,69,54,.07);border:1px solid rgba(47,69,54,.2);
+    font-size:14.5px;color:var(--ink-soft);line-height:1.55;
+  }
+  .photonote b{font-family:"Fraunces",serif;color:var(--forest);}
+
+  @media (max-width:680px){
+    .card,.batwrap .top{grid-template-columns:1fr;}
+    .plate{border-right:none;border-bottom:1px solid var(--line);}
+    .plate img.photo{height:220px;}
+    .specs,.batgrid,.zones,.callout{grid-template-columns:1fr;}
+  }
+  @media print{
+    body{background:#fff;font-size:12pt;}
+    .plate .audio-hint{display:none;}
+    .card,.batwrap{box-shadow:none;break-inside:avoid;}
+    header.masthead{padding-top:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Designs by Sundown · Habitat Plan</div>
+    <h1>Bear Creek <em>Riparian</em><br>Nesting &amp; Roosting Boxes</h1>
+    <p class="sub">A box-by-box specification &amp; sourcing guide for attracting native cavity-nesters, ground platform-nesters, and insectivorous bats to a shaded creekside property in downtown Morrison, Colorado.</p>
+    <div class="meta">
+      <span>Morrison, CO · ±5,600 ft</span>
+      <span>South-facing · Bear Creek frontage</span>
+      <span>Mature riparian canopy</span>
+    </div>
+  </header>
+
+  <p class="lede"><span class="drop">T</span>he property's defining feature — heavy canopy from large firs and cottonwoods over a cold, fast creek — is both the constraint and the opportunity. Rather than forcing every species into the same spot, this plan matches each box to the microhabitat it actually wants. Three light conditions exist on the site, and each one belongs to a different set of birds.</p>
+
+  <div class="zones">
+    <div class="zone sun">
+      <h4>Sun Pockets</h4>
+      <p>Open, south-facing gaps with sky overhead. Home for bluebirds and the bat house — species that hunt in flight and need solar warmth.</p>
+    </div>
+    <div class="zone shade">
+      <h4>Shaded Canopy</h4>
+      <p>The cool understory beneath the firs and cottonwoods. Chickadees and thrushes nest here, sheltered from sun and wind.</p>
+    </div>
+    <div class="zone water">
+      <h4>Streamside Rock</h4>
+      <p>The creek edge itself. The American Dipper's domain — it needs fast water and rock, not a box at all.</p>
+    </div>
+  </div>
+
+  <!-- ============ BIRDS ============ -->
+  <div class="sectionhead">
+    <span class="num">01</span>
+    <h2>The Birds</h2>
+  </div>
+
+  <!-- Mountain Bluebird -->
+  <div class="card">
+    <div class="plate has-audio">
+      <span class="tag sun">Sun pocket</span>
+      <img class="photo"
+           src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_Bluebird.jpg?width=640"
+           alt="Mountain Bluebird — click to play its call"
+           data-audio="audio-bluebird"
+           data-fallback="https://xeno-canto.org/species/Sialia-currucoides">
+      <audio id="audio-bluebird" preload="none">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Sialia_currucoides_-_Mountain_Bluebird_XC120355.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Sialia_currucoides.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_Bluebird_song.ogg" type="audio/ogg">
+      </audio>
+      <div class="plate-caption">
+        <div class="label">Plate I</div>
+        <div class="audio-hint">♪ Click photo to play call</div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="name">Mountain Bluebird</p>
+      <p class="sci">Sialia currucoides</p>
+      <div class="specs">
+        <div><dt>Floor</dt><dd>5″ × 5″</dd></div>
+        <div><dt>Interior depth</dt><dd>8–12″</dd></div>
+        <div><dt>Entrance hole</dt><dd>1 9⁄16″</dd></div>
+        <div><dt>Hole above floor</dt><dd>6–10″</dd></div>
+        <div><dt>Mount height</dt><dd>4–6 ft, pole</dd></div>
+        <div><dt>Orientation</dt><dd>Face east</dd></div>
+        <div><dt>Spacing</dt><dd>125–150 yd</dd></div>
+        <div><dt>Predator guard</dt><dd>Pole baffle</dd></div>
+      </div>
+      <p class="micro">Your one species that needs real sun. Site it in the most open south pocket, clear flight path in front, away from the creek. Pair two boxes 5–25 ft apart to share with tree swallows.</p>
+      <div class="buy"><b>Buy</b> Kettle Moraine “Super Bluebird Nest Box” (NABS-approved — request the 1 9⁄16″ Mountain hole) · <a href="https://kmwoodworking.com/collections/bluebird-nest-boxes" target="_blank" rel="noopener">kmwoodworking.com</a></div>
+    </div>
+  </div>
+
+  <!-- Mountain Chickadee -->
+  <div class="card">
+    <div class="plate has-audio">
+      <span class="tag shade">Shaded canopy</span>
+      <img class="photo"
+           src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_Chickadee.jpg?width=640"
+           alt="Mountain Chickadee — click to play its call"
+           data-audio="audio-chickadee"
+           data-fallback="https://xeno-canto.org/species/Poecile-gambeli">
+      <audio id="audio-chickadee" preload="none">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Poecile_gambeli_-_Mountain_Chickadee_XC139395.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Poecile_gambeli.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_Chickadee_call.ogg" type="audio/ogg">
+      </audio>
+      <div class="plate-caption">
+        <div class="label">Plate II</div>
+        <div class="audio-hint">♪ Click photo to play call</div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="name">Mountain Chickadee</p>
+      <p class="sci">Poecile gambeli</p>
+      <div class="specs">
+        <div><dt>Floor</dt><dd>4″ × 4″</dd></div>
+        <div><dt>Interior depth</dt><dd>8–9″</dd></div>
+        <div><dt>Entrance hole</dt><dd>1 1⁄8″ ⚠</dd></div>
+        <div><dt>Hole above floor</dt><dd>6–7″</dd></div>
+        <div><dt>Mount height</dt><dd>5–15 ft, trunk</dd></div>
+        <div><dt>Orientation</dt><dd>E / SE</dd></div>
+        <div><dt>Spacing</dt><dd>~200 yd</dd></div>
+        <div><dt>Floor lining</dt><dd>Wood chips</dd></div>
+      </div>
+      <p class="micro">The 1 1⁄8″ hole is the single most important spec — a 1 1⁄2″ hole lets bluebirds and house sparrows muscle in. Year-round Colorado resident; happy in the shade among the firs.</p>
+      <div class="buy"><b>Buy</b> Kettle Moraine “Wren &amp; Chickadee Nest Box” (cedar, 1 1⁄8″ entry) · <a href="https://kmwoodworking.com/products/wren-chickadee-nest-box-for-mounting" target="_blank" rel="noopener">kmwoodworking.com</a></div>
+    </div>
+  </div>
+
+  <!-- Ash-throated Flycatcher -->
+  <div class="card">
+    <div class="plate has-audio">
+      <span class="tag edge">Sunny edge</span>
+      <img class="photo"
+           src="https://commons.wikimedia.org/wiki/Special:FilePath/Ash-throated_Flycatcher.jpg?width=640"
+           alt="Ash-throated Flycatcher — click to play its call"
+           data-audio="audio-flycatcher"
+           data-fallback="https://xeno-canto.org/species/Myiarchus-cinerascens">
+      <audio id="audio-flycatcher" preload="none">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Myiarchus_cinerascens_-_Ash-throated_Flycatcher_XC139340.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Myiarchus_cinerascens.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Ash-throated_Flycatcher_call.ogg" type="audio/ogg">
+      </audio>
+      <div class="plate-caption">
+        <div class="label">Plate III</div>
+        <div class="audio-hint">♪ Click photo to play call</div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="name">Ash-throated Flycatcher</p>
+      <p class="sci">Myiarchus cinerascens</p>
+      <div class="specs">
+        <div><dt>Floor</dt><dd>6″ × 6″</dd></div>
+        <div><dt>Interior depth</dt><dd>8–12″</dd></div>
+        <div><dt>Entrance hole</dt><dd>1 1⁄2″</dd></div>
+        <div><dt>Hole above floor</dt><dd>6–10″</dd></div>
+        <div><dt>Mount height</dt><dd>5–15 ft</dd></div>
+        <div><dt>Orientation</dt><dd>E / S</dd></div>
+        <div><dt>Spacing</dt><dd>~100 yd</dd></div>
+        <div><dt>Setting</dt><dd>Semi-open</dd></div>
+      </div>
+      <p class="micro">A wildcard worth a single box on the sunnier south edge. No major brand markets to this species — use a 6×6 box with a 1 1⁄2″ hole, or follow the free NestWatch plan.</p>
+      <div class="buy"><b>Plan / Buy</b> NestWatch free plans, or any 6×6 / 1 1⁄2″ flycatcher box · <a href="https://nestwatch.org/learn/all-about-birdhouses/birds/" target="_blank" rel="noopener">nestwatch.org</a></div>
+    </div>
+  </div>
+
+  <!-- Hermit Thrush -->
+  <div class="card">
+    <div class="plate has-audio">
+      <span class="tag shade">Shaded understory</span>
+      <img class="photo"
+           src="https://commons.wikimedia.org/wiki/Special:FilePath/Hermit_Thrush_in_winter.jpg?width=640"
+           alt="Hermit Thrush — click to play its song"
+           data-audio="audio-thrush"
+           data-fallback="https://xeno-canto.org/species/Catharus-guttatus">
+      <audio id="audio-thrush" preload="none">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Catharus_guttatus_-_Hermit_Thrush_XC139346.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Catharus_guttatus.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Hermit_Thrush_song.ogg" type="audio/ogg">
+      </audio>
+      <div class="plate-caption">
+        <div class="label">Plate IV</div>
+        <div class="audio-hint">♪ Click photo to play song</div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="name">Hermit Thrush</p>
+      <p class="sci">Catharus guttatus</p>
+      <div class="specs">
+        <div><dt>Style</dt><dd>Open platform</dd></div>
+        <div><dt>Floor</dt><dd>7″ × 8″, ½″ rim</dd></div>
+        <div><dt>Roof</dt><dd>Sloped, open 3 sides</dd></div>
+        <div><dt>Mount height</dt><dd>6–12 ft, fork</dd></div>
+        <div><dt>Orientation</dt><dd>Sheltered above</dd></div>
+        <div><dt>Spacing</dt><dd>100–150 yd</dd></div>
+      </div>
+      <p class="micro">Not a cavity-nester — it wants the open “C-shape” shelf (roof over an open tray) tucked into dense, cool understory near the creek. Same shelf design as the robin.</p>
+      <div class="buy"><b>Buy</b> Coveside / Kettle Moraine Robin Nesting Shelf (cedar, open-front) · <a href="https://www.bestnest.com/dept/bird_houses.asp" target="_blank" rel="noopener">bestnest.com</a></div>
+    </div>
+  </div>
+
+  <!-- American Robin -->
+  <div class="card">
+    <div class="plate has-audio">
+      <span class="tag edge">Semi-open</span>
+      <img class="photo"
+           src="https://commons.wikimedia.org/wiki/Special:FilePath/Turdus-migratorius-002.jpg?width=640"
+           alt="American Robin — click to play its song"
+           data-audio="audio-robin"
+           data-fallback="https://xeno-canto.org/species/Turdus-migratorius">
+      <audio id="audio-robin" preload="none">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Turdus_migratorius_-_American_Robin_XC139468.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Turdus_migratorius_song.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/American_Robin_song.ogg" type="audio/ogg">
+      </audio>
+      <div class="plate-caption">
+        <div class="label">Plate V</div>
+        <div class="audio-hint">♪ Click photo to play song</div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="name">American Robin</p>
+      <p class="sci">Turdus migratorius</p>
+      <div class="specs">
+        <div><dt>Style</dt><dd>Open platform</dd></div>
+        <div><dt>Floor</dt><dd>7″ × 8″, ½″ rim</dd></div>
+        <div><dt>Roof</dt><dd>Sloped, open 3 sides</dd></div>
+        <div><dt>Mount height</dt><dd>6–12 ft</dd></div>
+        <div><dt>Orientation</dt><dd>Eave / fork</dd></div>
+        <div><dt>Spacing</dt><dd>30–50 ft (!)</dd></div>
+      </div>
+      <p class="micro">The easy win — adaptable and semi-colonial, so shelves can sit surprisingly close together. Uses the identical shelf to the thrush, just placed more in the open.</p>
+      <div class="buy"><b>Buy</b> Same robin nesting shelf as above · <a href="https://www.bestnest.com/dept/bird_houses.asp" target="_blank" rel="noopener">bestnest.com</a></div>
+    </div>
+  </div>
+
+  <!-- American Dipper -->
+  <div class="card nobox">
+    <div class="plate has-audio">
+      <span class="tag water">Streamside rock</span>
+      <img class="photo"
+           src="https://commons.wikimedia.org/wiki/Special:FilePath/Cinclus_mexicanus_FWS.jpg?width=640"
+           alt="American Dipper — click to play its song"
+           data-audio="audio-dipper"
+           data-fallback="https://xeno-canto.org/species/Cinclus-mexicanus">
+      <audio id="audio-dipper" preload="none">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Cinclus_mexicanus_-_American_Dipper_XC139243.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Cinclus_mexicanus.ogg" type="audio/ogg">
+        <source src="https://commons.wikimedia.org/wiki/Special:FilePath/American_Dipper_song.ogg" type="audio/ogg">
+      </audio>
+      <div class="plate-caption">
+        <div class="label">Plate VI</div>
+        <div class="audio-hint">♪ Click photo to play song</div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="name">American Dipper</p>
+      <p class="sci">Cinclus mexicanus — no box required</p>
+      <p class="note-special">The ecological prize of a Bear Creek property. North America's only aquatic songbird builds a domed moss nest on rock ledges, overhangs, or under bridges directly above fast water — it will <b>not</b> use a standard box.</p>
+      <p class="note-special"><b>What to provide:</b> retain or create a semi-sheltered rock nook or overhang within a few feet of the creek surface. A roughened concrete shelf under any bridge or footbridge works too. Healthy, oxygenated water with mayfly/caddisfly populations is the real prerequisite.</p>
+      <div class="buy"><b>Provide</b> Streamside rock overhang &amp; protected ledge near fast water — habitat, not hardware.</div>
+    </div>
+  </div>
+
+  <!-- ============ BATS ============ -->
+  <div class="sectionhead">
+    <span class="num">02</span>
+    <h2>The Bats</h2>
+  </div>
+
+  <div class="batwrap">
+    <div class="top">
+      <div class="plate">
+        <span class="tag sun">Open · full sun</span>
+        <img class="photo"
+             src="https://commons.wikimedia.org/wiki/Special:FilePath/Big_Brown_Bat.JPG?width=640"
+             alt="Big Brown Bat (Eptesicus fuscus)">
+        <div class="plate-caption">
+          <div class="label">Big Brown Bat</div>
+          <a class="viewphoto" href="https://en.wikipedia.org/wiki/Big_brown_bat" target="_blank" rel="noopener">Wikipedia: Big Brown Bat ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <p class="name">Big Brown &amp; Little Brown Bat</p>
+        <p class="sci">Eptesicus fuscus · Myotis lucifugus — Colorado's likely tenants</p>
+        <p class="micro">Buy a BCI-certified <b>four-chamber</b> house — tall, multi-chamber designs have the highest occupancy because bats shuffle between chambers to find their preferred temperature. The hard part on this property is sun: bats will not move in without it.</p>
+      </div>
+    </div>
+
+    <div class="batgrid">
+      <div><dt>Chambers</dt><dd>4 (certified)</dd></div>
+      <div><dt>Mount height</dt><dd>15–20 ft</dd></div>
+      <div><dt>Mount on</dt><dd>Freestanding pole</dd></div>
+      <div><dt>Orientation</dt><dd>Face S / SE</dd></div>
+      <div><dt>Sun</dt><dd>6+ hrs daily — required</dd></div>
+      <div><dt>Tree clearance</dt><dd>20–25 ft minimum</dd></div>
+      <div><dt>Water</dt><dd>¼ mi — Bear Creek ✓</dd></div>
+      <div><dt>Color (Morrison)</dt><dd>Black / dark — Zone 1</dd></div>
+    </div>
+
+    <div class="quad">
+      <h4>The quad-pole option you described</h4>
+      <p>Four houses on one pole, each set at <b>45° to the cardinals (NE / NW / SE / SW)</b> rather than dead-on N/S/E/W. The stagger gives bats true thermal choice as the sun tracks across the sky and avoids one box fully shading another — genuinely the smart play on a canopied lot. Use four single- or two-chamber houses here, not four full four-chamber condos.</p>
+      <p><b>Landing pad:</b> bats don't need a perch, but a rough strip of wood or bark below each entrance helps juveniles grip and orient. Certified boxes usually build this in.</p>
+    </div>
+
+    <div class="products">
+      <h4>Where to order</h4>
+      <div class="prod"><span class="star">★ Best</span><span><span class="pname">Habitat For Bats — Four-Chamber Cold-Weather Nursery</span> · purpose-built for cool-climate sites like Morrison (black, no front vents, retains heat) · BCI + MTBC certified · <a href="https://estore.habitatforbats.org/four-chamber-cold-weather-avg-july-high-temp-below-85-nursery-bat-house-finished-bci-and-mtbc-certified/" target="_blank" rel="noopener">habitatforbats.org</a></span></div>
+      <div class="prod"><span class="star">Alt</span><span><span class="pname">BCM Four-Chamber Premium (Black)</span> · ~140 bats, BCI certified, ships assembled · <a href="https://www.amazon.com/Universal-4-Chamber-Premium-Bat-Weatherproof/dp/B01N2NVHHW" target="_blank" rel="noopener">amazon.com</a></span></div>
+      <div class="prod"><span class="star">Custom</span><span><span class="pname">P&amp;S Country Crafts Certified Bat House</span> · made to your climate zone — tell them Morrison, CO (Zone 1) · <a href="https://pscountrycrafts.com/products/certified-bat-house-bat-conservation-international" target="_blank" rel="noopener">pscountrycrafts.com</a></span></div>
+    </div>
+  </div>
+
+  <!-- ============ SPACING ============ -->
+  <div class="sectionhead">
+    <span class="num">03</span>
+    <h2>Spacing at a Glance</h2>
+  </div>
+  <table class="spacing">
+    <thead><tr><th>Species</th><th>Box type</th><th>Minimum distance between boxes</th></tr></thead>
+    <tbody>
+      <tr><td>Mountain Bluebird</td><td>Cavity, 1 9⁄16″</td><td>125–150 yd</td></tr>
+      <tr><td>Mountain Chickadee</td><td>Cavity, 1 1⁄8″</td><td>~200 yd</td></tr>
+      <tr><td>Ash-throated Flycatcher</td><td>Cavity, 1 1⁄2″</td><td>~100 yd</td></tr>
+      <tr><td>Hermit Thrush</td><td>Open shelf</td><td>100–150 yd</td></tr>
+      <tr><td>American Robin</td><td>Open shelf</td><td>30–50 ft</td></tr>
+      <tr><td>Bat house</td><td>4-chamber</td><td>Cluster within 10 ft if multiple</td></tr>
+    </tbody>
+  </table>
+  <p class="micro" style="margin-top:14px;">Note the inversion: birds want their boxes <b>far apart</b> to defend territory; bats want theirs <b>close together</b> for roost options. On a typical Morrison lot, plan on roughly one box per species — the bluebird spacing is the binding constraint.</p>
+
+  <!-- ============ NOTES ============ -->
+  <div class="sectionhead">
+    <span class="num">04</span>
+    <h2>Install Notes</h2>
+  </div>
+  <div class="callout">
+    <div class="box warm">
+      <h4>Timing</h4>
+      <p>Mount all bird boxes by <b>late January–February</b>, before nesting season, so birds can scout them. Bat houses can go up anytime, but be patient — occupancy often takes one to two full seasons.</p>
+    </div>
+    <div class="box cool">
+      <h4>Morrison climate</h4>
+      <p>At creek level in a shaded canyon you're effectively <b>Zone 1</b> (July avg under 85°F). Go dark on the bat house for maximum solar gain, and put a pole baffle under every bird box to stop raccoons and snakes.</p>
+    </div>
+  </div>
+
+  <div class="photonote">
+    <b>About the photos &amp; calls:</b> bird and bat photographs are pulled from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> under their respective Creative Commons / public-domain licenses. Each bird photo is a click-to-play button — clicking plays a short song or call recording (also from Commons) without leaving the page; clicking again stops playback. If a recording fails to load on your network, the click will open that species' page on <a href="https://xeno-canto.org/" target="_blank" rel="noopener">xeno-canto.org</a> in a new tab so you can still hear the call. The bat plate links to the Big Brown Bat Wikipedia article — the most common bat species along the Front Range and the most likely tenant of a Morrison bat house.
+  </div>
+
+  <footer>
+    <b>Sources &amp; specs</b> — North American Bluebird Society; Cornell Lab of Ornithology / NestWatch; Bat Conservation International bat-house guidelines; Kettle Moraine Woodworking; Habitat For Bats. Photos &amp; audio: Wikimedia Commons (CC BY-SA / CC BY / public domain). Dimensions are nesting-box standards for each species; verify entrance-hole sizing on any purchased box, as off-the-shelf “chickadee” boxes frequently ship with oversized 1 1⁄2″ holes.<br><br>
+    Prepared for a Bear Creek frontage property · Morrison, Colorado · Designs by Sundown habitat planning.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const plates = document.querySelectorAll('.plate.has-audio');
+  let currentlyPlaying = null;
+
+  function stopCurrent(){
+    if(!currentlyPlaying) return;
+    const {audio, plate} = currentlyPlaying;
+    audio.pause();
+    audio.currentTime = 0;
+    plate.classList.remove('playing');
+    currentlyPlaying = null;
+  }
+
+  plates.forEach(plate => {
+    const img = plate.querySelector('img.photo');
+    const audio = plate.querySelector('audio');
+    if(!img || !audio) return;
+
+    const fallback = img.dataset.fallback;
+
+    img.addEventListener('click', () => {
+      // Toggle off if this one is playing
+      if(currentlyPlaying && currentlyPlaying.audio === audio){
+        stopCurrent();
+        return;
+      }
+      stopCurrent();
+
+      const playPromise = audio.play();
+      if(playPromise && typeof playPromise.then === 'function'){
+        playPromise.then(() => {
+          plate.classList.add('playing');
+          currentlyPlaying = {audio, plate};
+        }).catch(() => {
+          // All <source> URLs failed — fall back to xeno-canto species page
+          if(fallback) window.open(fallback, '_blank', 'noopener');
+        });
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      plate.classList.remove('playing');
+      if(currentlyPlaying && currentlyPlaying.audio === audio) currentlyPlaying = null;
+    });
+
+    audio.addEventListener('error', () => {
+      // If the active <source> errors and no more sources are tried, this will fire
+      // Browsers normally try every <source> in order before firing this on the <audio> itself.
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
